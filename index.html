@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="light">
+
+    <header>
+        <h1>Task Manager</h1>
+        <button id="themeBtn">🌙 Toggle Theme</button>
+    </header>
+
+    <!-- Task Form -->
+    <section class="form-section">
+        <form id="taskForm">
+
+            <input
+                type="text"
+                id="taskTitle"
+                value="Sample Task"
+                placeholder="Enter task title"
+            />
+
+            <select id="category">
+                <option value="Study">Study</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+            </select>
+
+            <button type="submit" id="submitBtn">
+                Add Task
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="filter-section">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search tasks..."
+        />
+
+        <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+        </select>
+
+        <button id="clearAll">
+            Clear All
+        </button>
+
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <p id="completedCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+    </section>
+
+    <!-- Task Container -->
+    <section>
+        <h2>Your Tasks</h2>
+        <div id="taskContainer"></div>
+    </section>
+
+    <!-- Attributes vs Properties Demo -->
+    <section class="demo-section">
+
+        <h2>Attributes vs Properties</h2>
+
+        <input
+            type="text"
+            id="demoInput"
+            value="Initial Value"
+        />
+
+        <button id="checkBtn">
+            Check Console
+        </button>
+
+        <p>
+            Open console to see difference between
+            <strong>input.value</strong>
+            and
+            <strong>input.getAttribute("value")</strong>
+        </p>
+
+    </section>
+
+    <!-- Event Propagation Demo -->
+    <section class="demo-section">
+
+        <h2>Event Propagation Demo</h2>
+
+        <div class="grandparent">
+
+            Grandparent
+
+            <div class="parent">
+
+                Parent
+
+                <button class="childBtn">
+                    Child Button
+                </button>
+
+            </div>
+
+        </div>
+
+        <p>
+            Click the child button and check console
+            for bubbling and capturing order.
+        </p>
+
+    </section>
+
+    <!-- Browser Rendering Pipeline -->
+    <section class="pipeline">
+
+        <h2>Browser Rendering Pipeline</h2>
+
+        <div class="pipeline-container">
+
+            <div class="box">HTML</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="box">Parsing</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="box">Tokenization</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="box">DOM Tree</div>
+
+            <div class="arrow">+</div>
+
+            <div class="box">CSSOM Tree</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="box final">
+                Render Tree
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
