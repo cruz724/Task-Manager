@@ -17,19 +17,12 @@ const themeBtn = document.querySelector("#themeBtn");
 let editId = null;
 let taskId = Date.now();
 
-/* =========================
-   LOCAL STORAGE
-========================= */
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
-
-/* =========================
-   RENDER TASKS
-========================= */
 
 function renderTasks(taskList = tasks) {
   taskContainer.innerHTML = "";
@@ -45,7 +38,6 @@ function renderTasks(taskList = tasks) {
       card.classList.add("done");
     }
 
-    // Required Attributes
     card.setAttribute("data-id", task.id);
     card.setAttribute("data-status", task.status);
     card.setAttribute("data-category", task.category);
@@ -64,7 +56,7 @@ function renderTasks(taskList = tasks) {
       </div>
     `;
 
-    fragment.append(card); // append()
+    fragment.append(card); 
   });
 
   taskContainer.append(fragment);
@@ -73,10 +65,6 @@ function renderTasks(taskList = tasks) {
 }
 
 renderTasks();
-
-/* =========================
-   ADD / UPDATE TASK
-========================= */
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -106,7 +94,7 @@ form.addEventListener("submit", (e) => {
       status: "pending",
     };
 
-    tasks.unshift(newTask); // prepend style effect
+    tasks.unshift(newTask); 
   }
 
   saveTasks();
@@ -115,10 +103,6 @@ form.addEventListener("submit", (e) => {
   form.reset();
 });
 
-/* =========================
-   EVENT DELEGATION
-========================= */
-
 taskContainer.addEventListener("click", (e) => {
   const card = e.target.closest(".task");
 
@@ -126,9 +110,8 @@ taskContainer.addEventListener("click", (e) => {
 
   const id = Number(card.dataset.id);
 
-  // Delete
   if (e.target.classList.contains("delete")) {
-    card.remove(); // remove()
+    card.remove(); 
 
     tasks = tasks.filter((task) => task.id !== id);
 
@@ -136,7 +119,6 @@ taskContainer.addEventListener("click", (e) => {
     updateStats();
   }
 
-  // Complete
   if (e.target.classList.contains("complete")) {
     tasks = tasks.map((task) =>
       task.id === id
@@ -167,9 +149,6 @@ taskContainer.addEventListener("click", (e) => {
   }
 });
 
-/* =========================
-   COUNTERS
-========================= */
 
 function updateStats() {
   totalCount.textContent = tasks.length;
@@ -184,17 +163,11 @@ function updateStats() {
     tasks.length - completed;
 }
 
-/* =========================
-   SEARCH
-========================= */
 
 searchInput.addEventListener("input", () => {
   filterTasks();
 });
 
-/* =========================
-   FILTER
-========================= */
 
 filterCategory.addEventListener("change", () => {
   filterTasks();
@@ -224,9 +197,6 @@ function filterTasks() {
   renderTasks(filtered);
 }
 
-/* =========================
-   CLEAR ALL
-========================= */
 
 clearAll.addEventListener("click", () => {
   tasks = [];
@@ -236,9 +206,6 @@ clearAll.addEventListener("click", () => {
   renderTasks();
 });
 
-/* =========================
-   THEME TOGGLE
-========================= */
 
 themeBtn.addEventListener("click", () => {
   const body = document.body;
@@ -264,9 +231,6 @@ themeBtn.addEventListener("click", () => {
   }
 });
 
-/* =========================
-   ATTRIBUTES VS PROPERTIES
-========================= */
 
 const demoInput =
   document.querySelector("#demoInput");
@@ -287,18 +251,9 @@ checkBtn.addEventListener("click", () => {
     demoInput.getAttribute("value")
   );
 
-  /*
-    Property:
-    Current live value.
-
-    Attribute:
-    Initial value from HTML.
-  */
+ 
 });
 
-/* =========================
-   ATTRIBUTE METHODS DEMO
-========================= */
 
 setTimeout(() => {
   const firstTask =
@@ -324,9 +279,6 @@ setTimeout(() => {
   firstTask.removeAttribute("data-demo");
 }, 2000);
 
-/* =========================
-   EVENT PROPAGATION
-========================= */
 
 const grandparent =
   document.querySelector(".grandparent");
@@ -337,10 +289,6 @@ const parent =
 const child =
   document.querySelector(".childBtn");
 
-/*
-CAPTURING
-Grandparent → Parent → Child
-*/
 
 grandparent.addEventListener(
   "click",
@@ -360,10 +308,7 @@ child.addEventListener(
   true
 );
 
-/*
-BUBBLING
-Child → Parent → Grandparent
-*/
+
 
 child.addEventListener("click", () => {
   console.log("Bubbling Child");
@@ -377,21 +322,15 @@ grandparent.addEventListener("click", () => {
   console.log("Bubbling Grandparent");
 });
 
-/* =========================
-   REQUIRED DOM METHODS DEMO
-========================= */
 
-// append()
 const appendDemo = document.createElement("div");
 appendDemo.textContent = "";
 document.body.append(appendDemo);
 
-// prepend()
 const prependDemo = document.createElement("div");
 prependDemo.textContent = "";
 document.body.prepend(prependDemo);
 
-// before() after() replaceWith()
 
 const box1 = document.createElement("div");
 const box2 = document.createElement("div");
